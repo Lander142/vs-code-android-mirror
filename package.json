@@ -1,0 +1,114 @@
+{
+  "name": "android-screen-mirror",
+  "displayName": "Android Screen Mirror",
+  "description": "Mirror and control your Android device screen over USB directly inside a VS Code tab using scrcpy.",
+  "version": "1.0.0",
+  "publisher": "lander142",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lander142/vscode-android-mirror.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lander142/vscode-android-mirror/issues"
+  },
+  "homepage": "https://github.com/Lander142/vscode-android-mirror#readme",
+  "keywords": [
+    "android",
+    "scrcpy",
+    "adb",
+    "mirror",
+    "screen",
+    "mobile",
+    "usb"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "check": "node --check extension.js",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "androidMirror.openTab",
+        "title": "Android Mirror: Open Screen Tab (USB)"
+      },
+      {
+        "command": "androidMirror.stopStream",
+        "title": "Android Mirror: Stop Active Stream"
+      }
+    ],
+    "configuration": {
+      "title": "Android Screen Mirror",
+      "properties": {
+        "androidMirror.deviceSerial": {
+          "type": "string",
+          "default": "",
+          "description": "Optional ADB device serial. Leave empty to automatically use the connected USB device."
+        },
+        "androidMirror.scrcpyServerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to scrcpy-server. Leave empty for automatic detection."
+        },
+        "androidMirror.adbPath": {
+          "type": "string",
+          "default": "adb",
+          "description": "Path to the adb executable."
+        },
+        "androidMirror.scrcpyPath": {
+          "type": "string",
+          "default": "scrcpy",
+          "description": "Path to the scrcpy executable (used for version and server detection)."
+        },
+        "androidMirror.ffmpegPath": {
+          "type": "string",
+          "default": "ffmpeg",
+          "description": "Path to the ffmpeg executable."
+        },
+        "androidMirror.maxSize": {
+          "type": "number",
+          "default": 1024,
+          "minimum": 320,
+          "maximum": 2160,
+          "description": "Maximum width or height of the video stream in pixels."
+        },
+        "androidMirror.bitRate": {
+          "type": "number",
+          "default": 4000000,
+          "minimum": 500000,
+          "description": "Video bit rate in bits per second (default: 4000000 = 4 Mbps)."
+        },
+        "androidMirror.maxFps": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "maximum": 120,
+          "description": "Maximum frame rate of the mirrored stream."
+        },
+        "androidMirror.jpegQuality": {
+          "type": "number",
+          "default": 7,
+          "minimum": 2,
+          "maximum": 15,
+          "description": "MJPEG compression quality: 2 (sharpest) to 15 (fastest / lowest CPU)."
+        },
+        "androidMirror.stayAwake": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the Android device awake while plugged in and mirroring."
+        }
+      }
+    }
+  }
+}
