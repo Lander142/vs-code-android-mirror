@@ -1,56 +1,56 @@
-# Android Screen Mirror for VS Code
+# Android Screen Mirror для VS Code
 
-Mirror and control your Android device screen over USB directly inside a VS Code editor tab — powered by `scrcpy-server`, `ffmpeg`, and a zero-dependency local WebSocket canvas renderer.
+Транслируйте экран Android-устройства по USB и управляйте им прямо во вкладке редактора VS Code — на базе `scrcpy-server`, `ffmpeg` и локального рендерера на Canvas через WebSocket без внешних зависимостей.
 
-## Features
+## Возможности
 
-- **Native VS Code tab**: runs inside an editor tab (compatible with Code - OSS and standard VS Code without requiring H.264 WebCodecs).
-- **Low-latency streaming**: direct H.264 → MJPEG decoding streamed over local binary WebSocket with automatic frame dropping to prevent lag buildup.
-- **Full mouse control**: left-click & drag for touch/swipes, right-click for **Back**, middle-click for **Home**, plus toolbar buttons (**Power**, **Back**, **Home**, **Recents**, **Maximize**, **Reconnect**).
-- **Zero npm dependencies**: pure Node.js standard library.
-- **Broad protocol support**: supports both `scrcpy` v3 and `scrcpy` v4 / v5+.
+- **Нативная вкладка VS Code**: работает во вкладке редактора (совместимо с Code - OSS и стандартным VS Code без необходимости поддержки H.264 в WebCodecs).
+- **Трансляция с низкой задержкой**: прямое декодирование H.264 → MJPEG с передачей по локальному бинарному WebSocket и автоматическим пропуском кадров для предотвращения накопления задержки.
+- **Полное управление мышью**: левая кнопка и перетаскивание для касаний и свайпов, правая кнопка — **Назад (Back)**, средняя кнопка — **Домой (Home)**, а также кнопки на панели инструментов (**Питание**, **Назад**, **Домой**, **Недавние**, **Развернуть**, **Переподключить**).
+- **Без npm-зависимостей**: написан исключительно на стандартной библиотеке Node.js.
+- **Широкая поддержка протоколов**: поддерживает как `scrcpy` v3, так и `scrcpy` v4 / v5+.
 
-## Requirements
+## Требования
 
-Install the following CLI tools and ensure they are in your `PATH`:
+Установите следующие консольные утилиты и убедитесь, что они добавлены в `PATH`:
 
 - **ADB** (`android-tools` / Android Platform Tools)
-- **scrcpy** (provides `scrcpy` and `scrcpy-server`)
+- **scrcpy** (включает `scrcpy` и `scrcpy-server`)
 - **FFmpeg** (`ffmpeg`)
 
-### Quick Dependency Install
+### Быстрая установка зависимостей
 
 - **Arch Linux:** `sudo pacman -S android-tools scrcpy ffmpeg`
 - **Ubuntu / Debian:** `sudo apt install adb scrcpy ffmpeg`
 - **macOS (Homebrew):** `brew install android-platform-tools scrcpy ffmpeg`
 - **Windows (winget):** `winget install Genymobile.scrcpy Gyan.FFmpeg`
 
-Enable **USB Debugging** on your Android device (on Xiaomi/POCO devices, also enable *USB debugging (Security settings)* to allow mouse input).
+Включите **Отладку по USB (USB Debugging)** на вашем Android-устройстве (на устройствах Xiaomi/POCO также включите параметр *Отладка по USB (Настройки безопасности)*, чтобы разрешить ввод с мыши).
 
-## Usage
+## Использование
 
-1. Connect your Android device via USB and unlock the screen.
-2. Click **Android Mirror** in the bottom-right status bar, or run `Android Mirror: Open Screen Tab (USB)` from the Command Palette (`Ctrl+Shift+P`).
+1. Подключите Android-устройство по USB и разблокируйте экран.
+2. Нажмите **Android Mirror** в правом нижнем углу строки состояния или выполните команду `Android Mirror: Open Screen Tab (USB)` через палитру команд (`Ctrl+Shift+P`).
 
-## Extension Settings
+## Настройки расширения
 
-| Setting | Default | Description |
+| Параметр | По умолчанию | Описание |
 |---|---|---|
-| `androidMirror.deviceSerial` | `""` | Specific ADB serial (empty = auto-select USB device) |
-| `androidMirror.scrcpyServerPath` | `""` | Custom path to `scrcpy-server` (empty = auto-detect) |
-| `androidMirror.adbPath` | `"adb"` | Path to `adb` binary |
-| `androidMirror.scrcpyPath` | `"scrcpy"` | Path to `scrcpy` binary |
-| `androidMirror.ffmpegPath` | `"ffmpeg"` | Path to `ffmpeg` binary |
-| `androidMirror.maxSize` | `1024` | Max video dimension in pixels (`320`–`2160`) |
-| `androidMirror.bitRate` | `4000000` | H.264 bitrate in bps |
-| `androidMirror.maxFps` | `60` | Maximum stream FPS (`15`–`120`) |
-| `androidMirror.jpegQuality` | `7` | MJPEG quality (`2` sharpest – `15` fastest) |
-| `androidMirror.stayAwake` | `true` | Keep phone screen awake while mirroring |
+| `androidMirror.deviceSerial` | `""` | Конкретный серийный номер ADB (пусто = автовыбор USB-устройства) |
+| `androidMirror.scrcpyServerPath` | `""` | Пользовательский путь к `scrcpy-server` (пусто = автоопределение) |
+| `androidMirror.adbPath` | `"adb"` | Путь к исполняемому файлу `adb` |
+| `androidMirror.scrcpyPath` | `"scrcpy"` | Путь к исполняемому файлу `scrcpy` |
+| `androidMirror.ffmpegPath` | `"ffmpeg"` | Путь к исполняемому файлу `ffmpeg` |
+| `androidMirror.maxSize` | `1024` | Максимальный размер видео по большей стороне в пикселях (`320`–`2160`) |
+| `androidMirror.bitRate` | `4000000` | Битрейт H.264 в бит/с |
+| `androidMirror.maxFps` | `60` | Максимальная частота кадров потока (`15`–`120`) |
+| `androidMirror.jpegQuality` | `7` | Качество MJPEG (`2` — максимальная чёткость, `15` — максимальная скорость) |
+| `androidMirror.stayAwake` | `true` | Не выключать экран телефона во время трансляции |
 
-## Troubleshooting
+## Устранение неполадок
 
-Open **View → Output** (`Ctrl+Shift+U`) and select **Android Screen Mirror** to inspect `adb`, `scrcpy-server`, and `ffmpeg` logs.
+Откройте **Вид → Вывод (View → Output)** (`Ctrl+Shift+U`) и выберите **Android Screen Mirror**, чтобы посмотреть логи `adb`, `scrcpy-server` и `ffmpeg`.
 
-## License
+## Лицензия
 
 MIT
